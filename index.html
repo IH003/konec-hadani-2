@@ -49,6 +49,8 @@ body { background: var(--stage); font-family: var(--font); color: var(--ink); di
 .item .n { font-size: 16px; line-height: 1.25; }
 .item .kt { font-size: 12px; color: var(--muted); grid-column: 1; display: none; }
 .showkt .item .kt { display: block; }
+.item .ex { font-size: 12px; color: var(--muted); grid-column: 1; display: none; line-height: 1.3; }
+.showexp .item .ex { display: block; }
 .light { display: flex; align-items: center; gap: 6px; opacity: 0; transform: scale(.6); transition: opacity .5s, transform .5s; }
 .scanned .light { opacity: 1; transform: none; }
 .dot { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 4px rgba(0,0,0,.04); }
@@ -88,7 +90,7 @@ body { background: var(--stage); font-family: var(--font); color: var(--ink); di
 .tools { display: flex; gap: 6px; justify-content: space-between; margin-top: 10px; }
 .tbtn { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 10px; font: inherit; font-size: 12px;
   color: var(--muted); cursor: pointer; }
-.tbtn[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.tbtn[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
 .foot { font-size: 11px; color: var(--muted); text-align: center; margin-top: 14px; line-height: 1.35; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
@@ -150,7 +152,7 @@ body { background: var(--stage); font-family: var(--font); color: var(--ink); di
 
   function itemHtml(key, nazev, skup) {
     return `<div class="item" data-k="${key}" data-s="${skup}" role="button" tabindex="0">
-      <div><div class="n">${nazev}</div><div class="kt" data-kt="${key}"></div></div>
+      <div><div class="n">${nazev}</div><div class="kt" data-kt="${key}"></div><div class="ex" data-ex="${key}"></div></div>
       <div class="light" data-l="${key}"><div class="dot"></div><div class="pct">–</div></div></div>`;
   }
   function stavMenu() {
@@ -174,6 +176,10 @@ body { background: var(--stage); font-family: var(--font); color: var(--ink); di
     document.querySelectorAll("[data-kt]").forEach(el => {
       const e = pol[el.dataset.kt]; if (!e) return;
       el.textContent = `Kalorické tabulky: ${e.sacharidy_g} g sacharidů · ${e.kcal} kcal`;
+    });
+    document.querySelectorAll("[data-ex]").forEach(el => {
+      const e = pol[el.dataset.ex]; if (!e) return;
+      el.textContent = `Špička běžně +${e.bezny_vzestup_peak[0]}–${e.bezny_vzestup_peak[1]} mmol/l, horší scénář +${e.strop90_peak} · iAUC > 180: ${e.p_iauc180_pct} %, špička > 3: ${e.p_peak3_pct} %`;
     });
   }
   function vyber(el) {
